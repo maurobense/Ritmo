@@ -1,0 +1,12 @@
+:root[data-offline="true"], :root[data-offline="true"] body { overscroll-behavior-y: none; }
+.connection-banner { margin: 12px clamp(16px, 3vw, 32px) 0; border: 1px solid #34534b; border-radius: 16px; background: #142820; padding: 12px 16px; color: #ceefdb; font-size: .85rem; }
+.connection-banner[data-offline="true"] { background: #292218; border-color: #6a5433; color: #ffe2ab; }
+.phone-status { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.phone-status p { color: inherit; margin-top: 3px; }
+.connection-banner summary { cursor: pointer; padding: 10px 0 2px; }
+.phone-pending { display: grid; gap: 8px; margin-top: 10px; }
+.phone-pending article { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid #ffffff22; padding-top: 9px; }
+.phone-pending article > div { flex: 1; min-width: 140px; }
+.phone-pending time { display: block; font-size: .78rem; opacity: .8; }
+.phone-pending .error { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .phone-status > .button { width: 100%; justify-content: center; } }

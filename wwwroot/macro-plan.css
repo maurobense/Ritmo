@@ -1,0 +1,60 @@
+.goal-macro-share {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+.goal-macro-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--inset);
+}
+.goal-macro-summary > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.goal-macro-summary strong {
+  font-size: 0.94rem;
+}
+.goal-macro-summary > div > span {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.goal-macro-summary .button {
+  min-height: 42px;
+  font-size: 0.76rem;
+  flex-shrink: 0;
+}
+.goal-macro-validation {
+  margin: 9px 0 0;
+  color: #ffc1c8;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.goal-macro-validation[data-valid="true"] {
+  color: #a3e8be;
+}
+.macro-inputs > .hint {
+  margin-bottom: 0;
+}
+@media (max-width: 540px) {
+  .goal-macro-summary {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .goal-macro-summary .button {
+    width: 100%;
+  }
+  .goal-macro-share {
+    display: block;
+    margin: 3px 0 0;
+  }
+}

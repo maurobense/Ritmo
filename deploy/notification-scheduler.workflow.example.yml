@@ -1,0 +1,27 @@
+# Copy to .github/workflows/notification-scheduler.yml in the deployment repository.
+# Configure secrets RITMO_JOB_URL and RITMO_JOB_TOKEN first; this file does not activate a remote schedule.
+name: Ritmo notification scheduler
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ritmo-notification-scheduler
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Execute persisted tasks
+        env:
+          RITMO_JOB_URL: ${{ secrets.RITMO_JOB_URL }}
+          RITMO_JOB_TOKEN: ${{ secrets.RITMO_JOB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$RITMO_JOB_TOKEN"
+          case "$RITMO_JOB_URL" in https://*/internal/jobs/notifications) ;; *) exit 1 ;; esac
+          curl --fail --silent --show-error --max-time 60 --request POST \
+            --header "X-Ritmo-Job-Key: $RITMO_JOB_TOKEN" "$RITMO_JOB_URL" >/dev/null

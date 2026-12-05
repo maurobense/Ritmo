@@ -1,0 +1,35 @@
+name: Verify source
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Restore
+        run: dotnet restore Ritmo.slnx
+      - name: Build
+        run: dotnet build Ritmo.slnx -c Release --no-restore -warnaserror
+      - name: Architecture and unit tests
+        run: dotnet test tests/Ritmo.Backend.Tests/Ritmo.Backend.Tests.csproj -c Release --no-build --logger trx
+      - name: Frontend and desktop logic
+        run: |
+          node --test tests/*.test.mjs
+          node --test desktop/tests/*.test.cjs
+      - name: Format
+        run: dotnet format whitespace Ritmo.slnx --no-restore --verify-no-changes --exclude src/Ritmo.Infrastructure/Persistence/Migrations

@@ -1,0 +1,58 @@
+.water-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 36px;
+  margin-top: 12px;
+  padding: 7px 11px;
+  border: 1px solid #8ce2ff38;
+  border-radius: 999px;
+  background: #70d1f00d;
+  color: #a5deef;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.water-motion-toggle[hidden] {
+  display: none;
+}
+.water-motion-toggle .icon {
+  width: 15px;
+  height: 15px;
+}
+.water-motion-toggle[aria-pressed="true"] {
+  color: #d5faff;
+  background: #77d7ed1c;
+  border-color: #8ce2ff66;
+}
+.water-motion-toggle:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.water-world[data-water-motion="active"] .water-liquid {
+  rotate: var(--water-tilt, 0deg);
+  translate: 0 var(--water-depth, 0px);
+  transform-origin: 50% 0;
+  will-change: rotate, translate;
+}
+/* Extend below the container so a tilted, low fill cannot uncover the bottom corners. */
+.water-world[data-water-motion="active"] .water-liquid::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 99%;
+  height: 200px;
+  background: inherit;
+}
+[data-motion="off"] .water-world .water-liquid {
+  rotate: 0deg !important;
+  translate: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .water-world .water-liquid {
+    rotate: 0deg !important;
+    translate: none !important;
+  }
+}

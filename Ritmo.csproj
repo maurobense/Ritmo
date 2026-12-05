@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+<PropertyGroup><EnableDefaultCompileItems>false</EnableDefaultCompileItems><DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**;src/**;tests/**</DefaultItemExcludes></PropertyGroup>
+<ItemGroup><Compile Include="Program.cs" /><Compile Include="src/Ritmo.Api/**/*.cs" /><ProjectReference Include="src/Ritmo.Infrastructure/Ritmo.Infrastructure.csproj" />
+<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14"><PrivateAssets>all</PrivateAssets></PackageReference>
+<PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" /><PackageReference Include="OpenIddict.AspNetCore" Version="7.9.0" />
+</ItemGroup></Project>

@@ -1,0 +1,355 @@
+%% Ritmo: modelo actual contrastado con SQL Server el 20/11/2026.
+%% Atributos principales, no un diccionario exhaustivo de columnas.
+%% Todas las relaciones dibujadas corresponden a FK reales de SQL.
+%% Referencias logicas SIN FK, documentadas pero no dibujadas:
+%% Workouts.RoutineId -> Routines.Id (opcional)
+%% WorkoutExercises.RoutineExerciseId -> RoutineExercises.Id (opcional)
+%% SheetLoads.RoutineId / RoutineExerciseId -> rutina / ejercicio
+%% ConnectReceipts.BatchId -> ConnectBatches.Id
+%% ConnectBatches.AuthorizationId -> OpenIddictAuthorizations.Id
+%% Recipes.SourceRecipeId y RecipeShares.SourceRecipeId -> receta de origen
+%% HiddenFoods.FoodKey es una firma del alimento, no Foods.Id.
+%% SupersetGroup agrupa ejercicios dentro de su rutina o sesion; no es una entidad.
+%% Nutrition_* son columnas en Foods, Meals y MealIngredients; no hay tabla Nutrients.
+erDiagram
+    Accounts ||--o{ Foods : aporta
+    Accounts ||--o{ HiddenFoods : oculta_para_si
+    Accounts ||--o{ Recipes : posee
+    Accounts ||--o{ Meals : registra
+    Accounts ||--o{ MealPlanItems : planifica
+    Accounts ||--o{ RoutinePlans : posee
+    Accounts ||--o{ Routines : posee
+    Accounts ||--o{ Workouts : realiza
+    Accounts ||--o{ SheetLoads : importa_cargas
+    Accounts ||--o{ Profiles : tiene
+    Accounts ||--o{ Goals : define_por_fecha
+    Accounts ||--o{ BodyWeights : registra_por_fecha
+    Accounts ||--o{ Steps : registra_por_fecha
+    Accounts ||--o{ Wellness : registra_por_fecha
+    Accounts ||--o{ WaterIntakes : registra_agua_por_fecha
+    Accounts ||--o{ WaterGoals : define_hidratacion_por_fecha
+    Accounts ||--o{ Friendships : solicita
+    Accounts ||--o{ Friendships : recibe
+    Accounts ||--o{ RecipeShares : envia
+    Accounts ||--o{ RecipeShares : recibe
+    Accounts ||--o{ ConnectBatches : importa
+    Accounts ||--o{ ConnectReceipts : registra_comprobantes
+    Accounts ||--o{ OfflineWrite : entrega_pendientes
+    Recipes ||--o{ RecipeIngredients : contiene
+    Foods ||--o{ RecipeIngredients : integra
+    Recipes ||--o{ MealPlanItems : se_planifica
+    Meals ||--o{ MealIngredients : conserva_snapshot
+    RoutinePlans ||--o{ Routines : contiene_dias
+    Routines ||--o{ RoutineExercises : prescribe
+    Workouts ||--o{ WorkoutExercises : registra
+    WorkoutExercises ||--o{ WorkoutSets : detalla_series
+    OpenIddictApplications |o--o{ OpenIddictAuthorizations : autoriza
+    OpenIddictApplications |o--o{ OpenIddictTokens : emite
+    OpenIddictAuthorizations |o--o{ OpenIddictTokens : respalda
+
+    Accounts {
+        uuid Id PK
+        string Username
+        string NormalizedUsername UK
+        string PasswordHash "nullable"
+    }
+    Foods {
+        uuid Id PK
+        uuid UserId FK "contribuyente; catalogo compartido"
+        string Name
+        decimal ReferenceAmount
+        string Unit
+        decimal Nutrition_Calories
+        decimal Nutrition_Protein
+        decimal Nutrition_Carbs
+        decimal Nutrition_Fat
+        bool IsArchived
+    }
+    HiddenFoods {
+        uuid UserId PK,FK
+        string FoodKey PK "firma; no FK a Foods"
+    }
+    Recipes {
+        uuid Id PK
+        uuid UserId FK
+        string Name
+        decimal Servings
+        bool IsPublic
+        uuid SourceRecipeId "nullable; sin FK"
+        string SourceAuthor "nullable"
+        string SourceSignature "nullable"
+    }
+    RecipeIngredients {
+        uuid Id PK
+        uuid RecipeId FK
+        uuid FoodId FK
+        decimal Quantity
+        int Position
+    }
+    Meals {
+        uuid Id PK
+        uuid UserId FK
+        date Day
+        string MealType
+        string Name
+        decimal Quantity
+        decimal ReferenceAmount
+        string Unit
+        decimal Nutrition_Calories
+        decimal Nutrition_Protein
+        decimal Nutrition_Carbs
+        decimal Nutrition_Fat
+    }
+    MealIngredients {
+        uuid Id PK
+        uuid MealId FK
+        string Name
+        decimal Quantity
+        decimal ReferenceAmount
+        string Unit
+        decimal Nutrition_Calories
+        decimal Nutrition_Protein
+        decimal Nutrition_Carbs
+        decimal Nutrition_Fat
+        int Position
+    }
+    MealPlanItems {
+        uuid Id PK
+        uuid UserId FK
+        uuid RecipeId FK
+        date Day
+        string MealType
+        decimal Servings
+    }
+    RoutinePlans {
+        uuid Id PK
+        uuid UserId FK
+        string Name
+        string Objective "nullable"
+        bool IsActive
+    }
+    Routines {
+        uuid Id PK
+        uuid UserId FK
+        uuid RoutinePlanId FK
+        string Name
+        int Weekday "nullable"
+        int Position
+    }
+    RoutineExercises {
+        uuid Id PK
+        uuid RoutineId FK
+        string Name
+        int Sets
+        int Reps
+        int RepsMax "nullable"
+        string Measurement
+        int DurationSeconds "nullable"
+        int RestSeconds "nullable"
+        decimal DistanceMeters "nullable"
+        decimal LoadKg "nullable"
+        decimal LoadPlates "nullable"
+        string LoadNote "nullable"
+        string SupersetGroup "nullable; etiqueta local al dia"
+        int Position
+    }
+    Workouts {
+        uuid Id PK
+        uuid UserId FK
+        uuid RoutineId "nullable; sin FK"
+        date Day
+        string Name
+        int Minutes "columna compatible anterior"
+        decimal PreciseMinutes "nullable; duracion actual"
+        decimal WeightKg
+        string Effort "nullable"
+        string CardioActivity "nullable; fuerza si es null"
+        decimal DistanceKm "nullable"
+        string Notes "nullable"
+        int Calories
+        int ReportedCalories "nullable; lectura del equipo"
+        decimal AverageMet "nullable"
+        decimal MaxSpeedKph "nullable"
+        int AveragePaceSecondsPerKm "nullable"
+        datetimeoffset RecordedAt "nullable"
+    }
+    WorkoutExercises {
+        uuid Id PK
+        uuid WorkoutId FK
+        uuid RoutineExerciseId "nullable; sin FK"
+        string Name
+        int Sets
+        int Reps
+        int RepsMax "nullable"
+        string Measurement
+        int DurationSeconds "nullable"
+        int RestSeconds "nullable"
+        decimal DistanceMeters "nullable"
+        decimal LoadKg "nullable"
+        decimal LoadPlates "nullable"
+        string LoadNote "nullable"
+        string Effort "nullable"
+        string SupersetGroup "nullable; etiqueta local a sesion"
+        int Position
+    }
+    WorkoutSets {
+        uuid WorkoutExerciseId PK,FK
+        int Number PK
+        int Reps
+        decimal LoadKg "nullable"
+        decimal LoadPlates "nullable"
+        int DurationSeconds "nullable"
+        int RestSeconds "nullable"
+        decimal DistanceMeters "nullable"
+    }
+    SheetLoads {
+        uuid Id PK
+        uuid UserId FK
+        date Day
+        uuid RoutineId "sin FK"
+        uuid RoutineExerciseId "sin FK"
+        string RoutineName
+        string ExerciseName
+        decimal LoadKg "nullable"
+        decimal LoadPlates "nullable"
+        string LoadNote "nullable"
+        string Effort "nullable"
+    }
+    Profiles {
+        uuid UserId PK,FK
+        int Id PK "la app utiliza 1"
+        decimal HeightCm
+    }
+    Goals {
+        uuid UserId PK,FK
+        date Day PK
+        string Mode
+        int MaintenanceCalories
+        int Adjustment
+        int ExerciseCredit
+        int StepCredit
+        decimal WeightKg
+        decimal Protein
+        decimal Carbs
+        decimal Fat
+        decimal WeeklyWeightChangeKg "nullable"
+    }
+    BodyWeights {
+        uuid UserId PK,FK
+        date Day PK
+        decimal WeightKg
+    }
+    Steps {
+        uuid UserId PK,FK
+        date Day PK
+        int TotalSteps
+        int WorkoutSteps "compatibilidad historica"
+    }
+    Wellness {
+        uuid UserId PK,FK
+        date Day PK
+        decimal SleepHours "nullable"
+        int SleepQuality "nullable"
+        int Energy "nullable"
+        int Mood "nullable"
+        int Stress "nullable"
+        int Fatigue "nullable"
+        int Soreness "nullable"
+        int Recovery "nullable"
+        int Motivation "nullable"
+        int BorgRpe "nullable; legado"
+        decimal BorgCr10 "nullable; escala actual"
+        string Notes "nullable"
+    }
+    Friendships {
+        uuid Id PK
+        uuid RequesterId FK
+        uuid RecipientId FK
+        uuid PairFirstId "par normalizado"
+        uuid PairSecondId "par normalizado"
+        datetimeoffset CreatedAt
+        datetimeoffset AcceptedAt "nullable; pendiente si es null"
+    }
+    RecipeShares {
+        uuid Id PK
+        uuid SenderId FK
+        uuid RecipientId FK
+        uuid SourceRecipeId "sin FK"
+        string SourceSignature
+        string Snapshot "copia JSON de la receta"
+        datetimeoffset CreatedAt
+        datetimeoffset SeenAt "nullable"
+    }
+    ConnectBatches {
+        uuid Id PK
+        uuid UserId FK
+        string AuthorizationId "nullable; sin FK"
+        datetimeoffset CreatedAt
+        datetimeoffset ExpiresAt
+        datetimeoffset ApprovedAt "nullable"
+        datetimeoffset SavedAt "nullable"
+        string Payload "nullable; contenido pendiente"
+        string Rows "resultado de revision"
+        string UndoPayload "nullable"
+        datetimeoffset UndoneAt "nullable"
+    }
+    ConnectReceipts {
+        uuid UserId PK,FK
+        string Fingerprint PK
+        uuid BatchId "sin FK"
+    }
+    OfflineWrite {
+        uuid UserId PK,FK
+        uuid Id PK
+        string RequestHash
+        string Response
+        int Status
+    }
+    DataProtectionKeys {
+        int Id PK
+        string FriendlyName "nullable"
+        string Xml
+    }
+    WaterIntakes {
+        uuid UserId PK,FK
+        date Day PK
+        int TotalMl
+        int TargetMl "meta capturada al registrar"
+    }
+    WaterGoals {
+        uuid UserId PK,FK
+        date Day PK
+        int BaseMl
+        int TrainingHourMl
+        int ThousandStepsMl
+    }
+    OpenIddictApplications {
+        string Id PK
+        string ClientId
+        string ClientSecret "nullable"
+        string DisplayName "nullable"
+        string Permissions "nullable"
+        string RedirectUris "nullable"
+    }
+    OpenIddictAuthorizations {
+        string Id PK
+        string ApplicationId FK "nullable"
+        string Subject "usuario; sin FK a Accounts"
+        string Scopes "nullable"
+        string Status "nullable"
+    }
+    OpenIddictTokens {
+        string Id PK
+        string ApplicationId FK "nullable"
+        string AuthorizationId FK "nullable"
+        string Subject "nullable; sin FK a Accounts"
+        string Type "nullable"
+        string Status "nullable"
+        datetime ExpirationDate "nullable"
+    }
+    OpenIddictScopes {
+        string Id PK
+        string Name "nullable"
+        string DisplayName "nullable"
+        string Resources "nullable"
+    }

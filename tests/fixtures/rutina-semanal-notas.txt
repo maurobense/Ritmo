@@ -1,0 +1,203 @@
+Registros para Ritmo
+
+Rutina — 17/09/2024
+Nombre de rutina: Rutina de demostración
+
+Día de rutina: Piernas
+Día de la semana: Lunes
+
+Ejercicio: Silla de cuádriceps
+Series: 4
+Repeticiones: 12
+Carga histórica: 09/09/2024
+Carga (placas): 4
+Carga histórica: 16/09/2024
+Carga (placas): 4
+
+Ejercicio: Silla flexora
+Series: 4
+Repeticiones: 15
+Carga histórica: 09/09/2024
+Carga (placas): 5
+Carga histórica: 16/09/2024
+Carga (placas): 5
+
+Ejercicio: Prensa 45°
+Series: 4
+Repeticiones: 10
+Carga histórica: 09/09/2024
+Carga (kg): 60.00
+Carga histórica: 16/09/2024
+Carga (kg): 60.00
+
+Ejercicio: Hip thrust
+Series: 4
+Repeticiones: 15
+Carga histórica: 09/09/2024
+Carga (kg): 30.00
+
+Ejercicio: Sentadilla sumo
+Series: 4
+Repeticiones: 15
+Carga histórica: 09/09/2024
+Carga (kg): 7.50
+
+Ejercicio: Airbike
+Series: 10
+Repeticiones: 1
+Notas: 10 pasadas de 30 segundos de trabajo y 15 segundos de pausa
+
+Día de rutina: Espalda - Bíceps
+Día de la semana: Martes
+
+Ejercicio: Remo alto
+Series: 4
+Repeticiones: 10
+Carga histórica: 10/09/2024
+Carga (placas): 3
+
+Ejercicio: Remo guiado
+Series: 4
+Repeticiones: 10
+Nota de carga: Solo peso propio de la máquina, sin peso agregado
+
+Ejercicio: Escapular máquina
+Series: 4
+Repeticiones: 8
+Carga histórica: 10/09/2024
+Carga (kg): 22.50
+
+Ejercicio: Bíceps en Scott con mancuernas
+Series: 3
+Repeticiones: 10
+Carga histórica: 10/09/2024
+Carga (kg): 3.00
+
+Ejercicio: Martillo mancuernas
+Series: 3
+Repeticiones: 10
+Carga histórica: 10/09/2024
+Carga (kg): 3.00
+
+Ejercicio: Remo
+Series: 1
+Repeticiones: 1
+Notas: 500 metros
+
+Ejercicio: Ski
+Series: 1
+Repeticiones: 1
+Notas: 500 metros
+
+Día de rutina: Piernas
+Día de la semana: Miércoles
+
+Ejercicio: Silla de cuádriceps
+Series: 4
+Repeticiones: 10
+
+Ejercicio: Curl femoral
+Series: 4
+Repeticiones: 10
+
+Ejercicio: Abducciones en máquina de pie
+Series: 4
+Repeticiones: 15
+
+Ejercicio: Hip thrust
+Series: 4
+Repeticiones: 15
+
+Ejercicio: Patada glúteo máquina
+Series: 4
+Repeticiones: 15
+
+Ejercicio: Aductor en máquina
+Series: 4
+Repeticiones: 10
+
+Ejercicio: Cinta
+Series: 1
+Repeticiones: 1
+Notas: 25 minutos
+
+Día de rutina: Pectoral - Deltoides - Tríceps
+Día de la semana: Jueves
+
+Ejercicio: Press plano convergente
+Series: 4
+Repeticiones: 10
+
+Ejercicio: Press inclinado con mancuernas
+Series: 4
+Repeticiones: 10
+
+Ejercicio: Aperturas con mancuernas
+Series: 4
+Repeticiones: 10
+
+Ejercicio: Tríceps con barra
+Series: 3
+Repeticiones: 10
+
+Ejercicio: Press militar con mancuernas
+Series: 4
+Repeticiones: 10
+Carga histórica: 12/09/2024
+Carga (kg): 3.00
+Nota de carga: Realizado en superserie con vuelos laterales
+
+Ejercicio: Vuelos laterales
+Series: 4
+Repeticiones: 10
+Carga histórica: 12/09/2024
+Carga (kg): 1.50
+Nota de carga: Realizado en superserie con press militar con mancuernas
+
+Ejercicio: Remo
+Series: 1
+Repeticiones: 1
+Notas: 500 metros
+
+Ejercicio: Ski
+Series: 1
+Repeticiones: 1
+Notas: 500 metros
+
+Ejercicio: Bicicleta
+Series: 1
+Repeticiones: 1
+Notas: 2 minutos
+
+Día de rutina: Piernas
+Día de la semana: Viernes
+
+Ejercicio: Silla de cuádriceps
+Series: 4
+Repeticiones: 12
+Carga histórica: 13/09/2024
+Carga (placas): 4
+
+Ejercicio: Peso muerto rumano
+Series: 4
+Repeticiones: 10
+Carga histórica: 13/09/2024
+Carga (kg): 7.50
+
+Ejercicio: Abducción en máquina
+Series: 4
+Repeticiones: 15
+Carga histórica: 13/09/2024
+Carga (kg): 2.25
+
+Ejercicio: Camilla flexora
+Series: 4
+Repeticiones: 15
+Carga histórica: 13/09/2024
+Carga (placas): 4
+
+Ejercicio: Patada de glúteo en polea
+Series: 4
+Repeticiones: 10
+Carga histórica: 13/09/2024
+Carga (kg): 2.25

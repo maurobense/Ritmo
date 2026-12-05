@@ -1,0 +1,20 @@
+global using Ritmo;
+global using Ritmo.Application.Abstractions;
+global using Ritmo.Application.Abstractions.Persistence;
+global using Ritmo.Application.Accounts;
+global using Ritmo.Application.Common;
+global using Ritmo.Application.Connect;
+global using Ritmo.Application.Connect.Contracts;
+global using Ritmo.Application.Contracts;
+global using Ritmo.Application.Goals;
+global using Ritmo.Application.Nutrition;
+global using Ritmo.Application.Reporting;
+global using Ritmo.Application.Social;
+global using Ritmo.Application.Social.Contracts;
+global using Ritmo.Application.Training;
+global using Ritmo.Application.Wellness;
+global using static Ritmo.Application.Common.InputRules;
+global using static Ritmo.Application.Common.UseCaseExecution;
+global using static Ritmo.Application.Nutrition.RecipeNutrition;
+global using static Ritmo.Application.Training.ExerciseRules;
+

@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+  --page: #080b12;
+  --surface: #111826;
+  --raised: #182235;
+  --inset: #0b111c;
+  --ink: #eff4fd;
+  --muted: #b4c1d4;
+  --subtle: #a7b5cb;
+  --line: #2b3a50;
+  --edge: #536680;
+  --night: #080c15;
+  --forest: #c0f982;
+  --forest-dark: #121d17;
+  --soft: #1d2a2b;
+  --lime: #b8ff45;
+  --violet: #ae94ff;
+  --violet-ink: #d7caff;
+  --lavender: #28203e;
+  --mint: #193228;
+  --peach: #35251f;
+  --lemon: #2f3923;
+  --red: #ffacbb;
+  --radius: 19px;
+  --quick: 145ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --accent: var(--lime);
+  --numeric: var(--font);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 15px/1.5 var(--font);
+  color: var(--ink);
+  background: var(--page);
+}
